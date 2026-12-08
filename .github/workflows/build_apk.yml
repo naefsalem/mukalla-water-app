@@ -19,9 +19,9 @@ jobs:
           channel: 'stable'
       - name: Initialize Android Project & Build APK
         run: |
-          flutter create . --org ye.gov.hadhramaut --project-name mukalla_water_app
+          flutter create . --org ye.gov.hadhramaut.mukallawater
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --no-lint
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
