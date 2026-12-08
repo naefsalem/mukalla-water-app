@@ -21,7 +21,16 @@ jobs:
         run: |
           flutter create . --org ye.gov.hadhramaut.mukallawater
           flutter pub get
-          flutter build apk --release --no-lint
+          python3 - << 'EOF'
+          import glob
+          for p in glob.glob("android/app/build.gradle*"):
+              s = open(p).read()
+              if "checkReleaseBuilds" not in s:
+                  block = "android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }"
+                  s = s.replace("android {", block, 1)
+                  open(p, "w").write(s)
+          EOF
+          flutter build apk --release
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
